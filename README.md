@@ -1,144 +1,163 @@
+<div align="center">
+
 # mise.
 
-> **Cook something unexpected.**
+### *Cook something unexpected.*
 
-A playful, bold, and interactive recipe discovery web application built with React, Vite, and the live **TheMealDB API**. Raid your fridge, spin the dinner roulette wheel, explore cuisines from around the world, and keep your cooking organized with saved recipes and an aisle-sorted shopping list.
+A playful, bold recipe discovery web app built for curious cooks, half-empty fridges, and real weeknight appetites — powered live by **TheMealDB API**.
+
+**[Live Demo → mise-recipe-finder.vercel.app](https://mise-recipe-finder.vercel.app/)** · **[Report an Issue](https://github.com/devikasingh098/MISE/issues)**
+
+<br />
 
 ![React](https://img.shields.io/badge/React-19-171717?style=flat-square&logo=react&logoColor=F6C945)
 ![Vite](https://img.shields.io/badge/Vite-8-F04B32?style=flat-square&logo=vite&logoColor=F8F5ED)
-![React Router](https://img.shields.io/badge/React%20Router-7-A9A0E8?style=flat-square&logo=reactrouter&logoColor=171717)
-![TheMealDB](https://img.shields.io/badge/API-TheMealDB-B8D9C4?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-F6C945?style=flat-square)
+![React Router](https://img.shields.io/badge/React_Router-7-A9A0E8?style=flat-square&logo=reactrouter&logoColor=171717)
+![TheMealDB](https://img.shields.io/badge/Data-TheMealDB_API-B8D9C4?style=flat-square)
+
+</div>
 
 ---
 
-## Overview
+## Inside the Kitchen
 
-**mise.** combines the visual energy of a creative food-tech brand with practical everyday kitchen tools. Instead of a conventional recipe grid, every section uses intentional color blocking (tomato red `#F04B32`, butter yellow `#F6C945`, mint green `#B8D9C4`, lavender `#A9A0E8`, ink black `#171717`, and warm white `#F8F5ED`), bold typography (**Bricolage Grotesque**, **DM Sans**, and **Caveat**), tactile offset shadows, and custom hand-drawn SVG accents.
+Most recipe sites look the same — endless walls of text before you ever see an ingredient. **mise.** swaps that out for bold color-blocked sections, tactile cards, playful doodles, and tools that actually help you decide what to cook tonight.
 
-All recipe content is fetched live from TheMealDB — no hardcoded fake recipe catalog.
+Every recipe, photo, ingredient list, and instruction set comes straight from **TheMealDB** — nothing hardcoded.
+
+<br />
+
+## Screenshots
+
+![mise. homepage — tomato red experimental hero with floating dish cutouts](docs/screenshots/homepage.png)
+
+<br />
+
+| Ingredient Search | Discover & Filters |
+| :---: | :---: |
+| ![Ingredient search matching Eggs and Tomatoes client-side](docs/screenshots/ingredient-search.png) | ![Discover recipes page with category, cuisine, time, sort, and dietary filters](docs/screenshots/discover.png) |
+
+<br />
+
+| Recipe Details & Serving Calculator | Mobile Experience |
+| :---: | :---: |
+| ![Pad Thai recipe detail poster with scalable servings and step cards](docs/screenshots/recipe-details.png) | <img src="docs/screenshots/mobile.png" alt="mise. mobile layout at 390px width" width="240" /> |
 
 ---
 
-## ✨ Features
+## Features
 
-| Feature | Description |
+- **Ingredient-Based Discovery** — Pick from quick-select staples (*Eggs, Tomatoes, Cheese, Potatoes, Onions, Rice, Chicken, Mushrooms, Spinach, Bread*) or type any ingredient with live autocomplete (`list.php?i=list`). Matches are ranked exact-first with missing ingredients flagged clearly.
+- **Recipe Roulette** — Can't decide? Spin an animated wheel backed by TheMealDB's `random.php` endpoint to reveal a real dish with cook time, bookmarking, and instant spin-again.
+- **Discovery & Cuisine Filters** — Search by dish name or ingredients, browse by **A–Z**, toggle **All / Veg / Vegan / Non-Veg**, filter by category, cuisine, or estimated cooking time, and sort alphabetically or fastest-first.
+- **Recipe Details & Serving Calculator** — Poster-style hero, adjustable servings (**1–16**) that automatically scale fractions, ranges, and metric quantities, interactive prep checklist, numbered steps, share button (Web Share API / clipboard fallback), print stylesheet (`@media print`), video/source links, and related dishes.
+- **Saved Recipes** — Bookmark any recipe into a `localStorage`-persisted box with instant search, cuisine filtering, single removal, and confirmed clear-all.
+- **Shopping List** — Add individual ingredients or all unchecked items straight from a recipe, add custom groceries, check off purchases with a progress bar, clear completed items, and view items auto-grouped by aisle (*Produce, Dairy & Eggs, Meat & Seafood, Pantry & Grains, Spices & Herbs, Oils & Condiments, Bakery, Other*).
+- **Collections & Mood Discovery** — Six mood tiles (*Quick & Easy, Comfort Food, Healthy-ish, Sweet Tooth, Midnight Cravings, Weekend Feast*), eight world cuisine cards (*Indian, Italian, Mexican, Chinese, Thai, Japanese, Mediterranean, American*), and six curated collections (*15-minute magic, Budget-friendly bites, Comfort on a plate, Sweet little things, One-pot wonders, Protein-packed plates*).
+- **Responsive Interface** — Works across desktop, laptop, tablet, and mobile with a compact navigation drawer and global Quick Search and Surprise Me overlays.
+
+---
+
+## Visual System
+
+| Token | Hex | Role |
+| --- | --- | --- |
+| Tomato Red | `#F04B32` | Hero, primary CTAs, saved states, highlights |
+| Butter Yellow | `#F6C945` | Moods, recipe posters, footer, stickers |
+| Mint Green | `#B8D9C4` | Recipe Playground, ingredients panel, Discover hero |
+| Lavender | `#A9A0E8` | Recipe Roulette, categories hero, shopping form |
+| Ink Black | `#171717` | Outlines, offset shadows, collections band |
+| Warm White | `#F8F5ED` | Primary surface, navbar, world cuisines |
+
+Typography pairs **Bricolage Grotesque** (display), **DM Sans** (UI & reading), and **Caveat** (handwritten notes).
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
 | --- | --- |
-| **Experimental Hero** | Asymmetric tomato-red hero featuring overlapping organic dish frames, floating ingredient doodles, and quick jumps to ingredient matching and roulette. |
-| **What's in Your Fridge?** | Interactive ingredient playground with live autocomplete (`list.php?i=list`), animated sticker chips, popular quick-pick ingredients, clear-all, and real client-side multi-ingredient matching. |
-| **Recipe Roulette** | Animated spinning wheel powered by TheMealDB's `random.php` endpoint with reveal card, cook time estimate, bookmarking, and spin-again action. |
-| **The Recipe Playground** | Asymmetric 12-column collage showcasing featured dishes with varied proportions and playful sticker badges. |
-| **Pick Your Mood & Around the World** | Six bright mood tiles (*Quick & Easy*, *Comfort Food*, *Healthy-ish*, *Sweet Tooth*, *Midnight Cravings*, *Weekend Feast*) and eight cuisine tiles (*Indian*, *Italian*, *Mexican*, *Chinese*, *Thai*, *Japanese*, *Mediterranean*, *American*). |
-| **The mise Collections** | Six curated recipe edits (*15-minute magic*, *Budget-friendly bites*, *Comfort on a plate*, *Sweet little things*, *One-pot wonders*, *Protein-packed plates*) populated live from TheMealDB. |
-| **Discover Page** | Search by dish name or multiple ingredients, filter by category, cuisine, dietary preference (*All / Veg / Vegan / Non-Veg*), estimated cooking time, sort order, and an A–Z index strip. |
-| **Recipe Details Page** | Poster-style hero, adjustable **serving calculator** (1–16 servings scaling fractions and metric units), interactive **ingredient checklist**, numbered step cards, **Save**, **Share**, **Print** (`@media print` layout), video/source links, and related recipes. |
-| **Saved Recipes** | `localStorage`-persisted recipe box with search, cuisine filter, remove, and clear-all confirmation. |
-| **Shopping List** | `localStorage`-persisted grocery list auto-categorized by aisle (*Produce*, *Dairy & Eggs*, *Meat & Seafood*, *Pantry & Grains*, *Spices & Herbs*, *Oils & Condiments*, *Bakery*, *Other*) with custom items, progress bar, remaining count, purchase toggles, and clear-completed. |
-| **Quick Search & Surprise Modal** | Global overlays accessible from the sticky navbar and footer. |
+| UI & Build | React 19, Vite 8 |
+| Routing | React Router 7 (`BrowserRouter`) |
+| Icons | Lucide React |
+| Styling | Custom CSS (custom properties, grid, keyframes, `@media print`) |
+| Fonts | Google Fonts (`Bricolage Grotesque`, `DM Sans`, `Caveat`) |
+| Data | [TheMealDB API](https://www.themealdb.com/api.php) |
+| Storage | `localStorage` (favorites & shopping list) + in-memory / `sessionStorage` API cache |
+| Linting | Oxlint |
+| Hosting | Vercel |
 
 ---
 
-## 📸 Screenshots
+## TheMealDB API Integration
 
-> Screenshots will be added after capturing final production views.
+All requests use TheMealDB's free developer endpoint (`https://www.themealdb.com/api/json/v1/1/`):
 
-| View | Placeholder |
+| Endpoint | Used For |
 | --- | --- |
-| **Homepage & Hero** | `<!-- TODO: Add ./docs/screenshots/home-hero.png -->` |
-| **What's in Your Fridge?** | `<!-- TODO: Add ./docs/screenshots/ingredient-playground.png -->` |
-| **Recipe Roulette** | `<!-- TODO: Add ./docs/screenshots/recipe-roulette.png -->` |
-| **Recipe Details** | `<!-- TODO: Add ./docs/screenshots/recipe-details.png -->` |
-| **Mobile Navigation** | `<!-- TODO: Add ./docs/screenshots/mobile-view.png -->` |
-
----
-
-## 🛠️ Tech Stack
-
-- **Frontend:** [React 19](https://react.dev/) & [Vite 8](https://vite.dev/)
-- **Routing:** [React Router](https://reactrouter.com/) (`BrowserRouter`)
-- **Icons:** [Lucide React](https://lucide.dev/)
-- **Styling:** Modern custom CSS (CSS custom properties, grid/flexbox layouts, keyframe animations, `@media print`)
-- **Typography:** Google Fonts (`Bricolage Grotesque`, `DM Sans`, `Caveat`)
-- **Data:** [TheMealDB API](https://www.themealdb.com/api.php)
-- **Persistence:** Browser `localStorage` (favorites & shopping list) + in-memory / `sessionStorage` API cache
-- **Linting:** [Oxlint](https://oxc.rs/docs/guide/usage/linter.html)
-- **Deployment:** [Vercel](https://vercel.com/)
-
----
-
-## 🔌 API Integration
-
-**mise.** uses the free public developer test key (`1`) for [TheMealDB API](https://www.themealdb.com/api.php):
-
-```text
-Base URL: https://www.themealdb.com/api/json/v1/1/
-```
-
-| Endpoint | Purpose in mise. |
-| --- | --- |
-| `search.php?s=` | Search recipes by name and hydrate editorial sections |
-| `search.php?f=` | A–Z recipe index browsing on the Discover page |
-| `filter.php?i=` | Candidate lookup for ingredient search |
-| `filter.php?c=` | Filter recipes by category and related dishes |
-| `filter.php?a=` | Filter recipes by cuisine / area |
-| `lookup.php?i=` | Full recipe details and ingredient list hydration |
-| `random.php` | Live Recipe Roulette and Surprise Me modal |
-| `categories.php` | Category directory and filter options |
-| `list.php?a=list` | Full global cuisine list |
+| `search.php?s=` | Name search and curated dish lookups |
+| `search.php?f=` | A–Z recipe browsing |
+| `filter.php?i=` | Candidate matching for ingredient search |
+| `filter.php?c=` | Category filtering and related recipes |
+| `filter.php?a=` | Cuisine / area filtering |
+| `lookup.php?i=` | Full recipe details and ingredient hydration |
+| `random.php` | Recipe Roulette and Surprise Me modal |
+| `categories.php` | Category directory and Discover filter |
+| `list.php?a=list` | Global cuisine directory |
 | `list.php?i=list` | Ingredient autocomplete dictionary |
 
-### Important Implementation Notes
-- **Multi-ingredient matching:** The free TheMealDB endpoint filters by one ingredient per request. When users select multiple ingredients, `searchByMultipleIngredients` in `src/services/recipeApi.js` fetches candidates per ingredient, hydrates top overlapping meals via `lookup.php?i=`, compares full ingredient lists client-side, ranks exact matches ahead of partial matches, and shows matched vs. missing ingredients.
-- **Mediterranean cuisine:** TheMealDB does not include a literal `Mediterranean` area, so the Mediterranean tile and filter combine `Greek`, `Spanish`, `Turkish`, `Lebanese`, and `Moroccan` recipes.
-- **Cooking times:** TheMealDB does not provide explicit prep/cook duration fields, so `estimateCookTime` extracts time cues from instruction text (or estimates from step/ingredient counts) and marks them clearly with `~`.
+### Key Implementation Details
+
+- **Client-side multi-ingredient matching** — TheMealDB's free tier filters by one ingredient per request. `searchByMultipleIngredients` in `src/services/recipeApi.js` fetches candidates per selected ingredient, hydrates top overlapping meals via `lookup.php?i=`, verifies full ingredient lists client-side, sorts exact matches first, and displays matched vs. missing ingredients.
+- **Mediterranean cuisine mapping** — TheMealDB does not include a literal `Mediterranean` area, so the Mediterranean tile combines `Greek`, `Spanish`, `Turkish`, `Lebanese`, and `Moroccan` results.
+- **Estimated cooking times** — TheMealDB omits explicit prep/cook fields, so `estimateCookTime` in `src/utils/recipeUtils.js` parses time cues from instructions (or falls back to step/ingredient complexity) and marks every duration clearly with `~`.
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
-- Node.js `18+` (developed on `v24`)
-- npm `9+`
 
-### Installation & Local Development
+- **Node.js** `18+`
+- **npm** `9+`
+
+### Installation
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/devikasingh098/mise-recipe-finder.git
-cd mise-recipe-finder
-
-# 2. Install dependencies
+git clone https://github.com/devikasingh098/MISE.git
+cd MISE
 npm install
-
-# 3. Start the Vite development server
 npm run dev
 ```
 
-Open the local URL printed by Vite (typically `http://localhost:5173`).
+Open the local URL shown by Vite (default: `http://localhost:5173`).
 
-### Build & Lint
+### Commands
 
-```bash
-# Create production bundle in dist/
-npm run build
-
-# Preview the production build locally
-npm run preview
-
-# Run Oxlint
-npm run lint
-```
+| Command | Action |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Build the production bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run Oxlint across the codebase |
 
 ### Environment Variables
 
-No environment variables or secret keys are required. The app communicates directly with TheMealDB's public free tier endpoint.
+None required. The app talks directly to TheMealDB's public free-tier API with no secret keys or `.env` configuration.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
-mise-recipe-finder/
+MISE/
+├── docs/
+│   └── screenshots/
+│       ├── discover.png
+│       ├── homepage.png
+│       ├── ingredient-search.png
+│       ├── mobile.png
+│       └── recipe-details.png
 ├── public/
 │   └── favicon.svg
 ├── src/
@@ -184,33 +203,35 @@ mise-recipe-finder/
 ├── .oxlintrc.json
 ├── index.html
 ├── package.json
+├── package-lock.json
 ├── vercel.json
 └── vite.config.js
 ```
 
 ---
 
-## 🌐 Deployment
+## Deployment
 
-This project is configured for zero-config deployment on **Vercel** via [`vercel.json`](./vercel.json):
+Deployed on **Vercel** from the `main` branch via [`vercel.json`](./vercel.json):
 
-- **Framework Preset:** `Vite`
+- **Live URL:** [https://mise-recipe-finder.vercel.app/](https://mise-recipe-finder.vercel.app/)
+- **Framework:** Vite
 - **Build Command:** `npm run build`
 - **Output Directory:** `dist`
-- **SPA Rewrites:** All routes rewrite to `/index.html` so direct navigation and refreshes work cleanly on React Router routes.
+- **SPA Routing:** Catch-all rewrite to `/index.html` ensures direct URL loads and refreshes work on every route.
 
 ---
 
-## 🔮 Future Improvements
+## Future Improvements
 
-- Pantry staple persistence (remember ingredients commonly kept at home).
-- Weekly meal planner with automatic combined shopping list generation.
-- Custom user recipe notes and ratings saved locally or via optional cloud sync.
-- Multi-language instruction view and unit conversion toggle (metric ↔ imperial).
-- Step-by-step hands-free cooking timer mode inside Recipe Details.
+- Persistent pantry profile for staples you always keep on hand.
+- Weekly meal planner with merged grocery list generation.
+- Metric ↔ imperial unit toggle alongside the serving calculator.
+- Per-step cooking timers inside Recipe Details.
+- Personal notes saved alongside bookmarked recipes.
 
 ---
 
-## 📄 License
+## License
 
-Distributed under the **MIT License**. Recipe data and dish photography are provided by [TheMealDB](https://www.themealdb.com/).
+No `LICENSE` file is currently included in this repository. All rights reserved by the author until a license is added. Recipe data and dish photography are courtesy of [TheMealDB](https://www.themealdb.com/).
